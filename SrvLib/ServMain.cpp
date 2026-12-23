@@ -717,11 +717,17 @@ int ServiceMain(int argc, const char *argv[], const SrvParam &SrvPara)
 			return iRet;
 
 		int fdPidFile = open(std::string(strRunTimeDir + "/" + strSrvName + ".pid").c_str(), O_CREAT | O_RDWR, S_IRWXU | S_IRWXG | S_IRWXO);
+	
 		if (fdPidFile >= 0)
 		{
 			std::string strTmp = std::to_string(getpid()) + "\n";
-			write(fdPidFile, strTmp.c_str(), strTmp.size());
+			ssize_t written = write(fdPidFile, strTmp.c_str(), strTmp.size());
 			close(fdPidFile);
+
+			if (written < 0)
+			{
+				exit(EXIT_FAILURE);
+			}			
 		}
 
 		// Change File Mask
