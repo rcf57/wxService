@@ -42,7 +42,7 @@ To adapt `wxService` to your own project:
 - **`wxService.h` / `wxService.cpp`** — Set your service name (`AppName`), description (`AppDescription`), and custom command-line options (`myCmdLineDesc`), then start and stop your application logic inside `ServiceApp::OnInit()` and `ServiceApp::OnExit()`.
 - **`WorkerThread.h`** — Contains `SampleWorkerThread`, a demonstration `wxThread` that writes a heartbeat to `service_worker.log`. Replace this with your own worker threads or event-driven components.
 - **`SwitchValidator.h` / `SwitchValidator.cpp`** — Validates and orders mutually exclusive Windows service control switches.
-* **`SrvLib/`** — Modified subset of `Tomenz/SrvLib` handling OS service/daemon lifecycle integration (see [`SrvLib/README.md`](SrvLib/README.md)).
+- **`SrvLib/`** — Modified subset of `Tomenz/SrvLib` handling OS service/daemon lifecycle integration (see [`SrvLib/README.md`](SrvLib/README.md)).
 
 ---
 
@@ -99,15 +99,20 @@ The sample worker writes periodic heartbeat entries to `service_worker.log` in t
 - C++17 compatible compiler
 - wxWidgets 3.2 or newer
 
+For Visual Studio 2026, CMake 4.2 or newer is required to use the corresponding CMake generator.
+
 ### Windows
 
-Tested with Visual Studio 2017 on Windows 11.
+Tested on Windows 11 with:
+
+- Visual Studio 2017 (Win32 and x64)
+- Visual Studio 2026 (Win32 and x64)
 
 Make sure the `WXWIN` environment variable points to your wxWidgets root directory.
 
 By default, CMake uses `%WXWIN%/lib/vc_dll`. If you use another layout, such as `vc_x64_dll` or static libraries, pass `-DwxWidgets_LIB_DIR=...` to CMake.
 
-**Build:**
+**Build with Visual Studio 2017:**
 
 ```cmd
 mkdir build
@@ -117,6 +122,18 @@ cmake -G "Visual Studio 15 2017" -A x64 ..
 cmake --build . --config Release
 ```
 
+**Build with Visual Studio 2026:**
+
+```cmd
+mkdir build
+cd build
+
+cmake -G "Visual Studio 18 2026" -A x64 ..
+cmake --build . --config Release
+```
+
+For 32-bit builds, replace `-A x64` with `-A Win32`.
+
 The executable is generated in:
 
 ```text
@@ -125,7 +142,7 @@ build/bin/Release/wxService.exe
 
 ### Linux
 
-Tested on Ubuntu with wxWidgets 3.2.
+Tested on Ubuntu running under WSL (64-bit), using GCC and wxWidgets 3.2.
 
 **Install the development package:**
 
@@ -148,6 +165,10 @@ The executable is generated in:
 ```text
 build/bin/wxService
 ```
+
+### macOS
+
+macOS compatibility has not been tested yet. The codebase may be portable with minor platform-specific adjustments, but this has not been verified.
 
 ---
 
@@ -220,9 +241,9 @@ The framework intentionally keeps the service layer lightweight so that applicat
 
 ## License
 
-wxService is distributed under `MIT License — Copyright (c) 2020–2026 Claudio Fabiano Rossato`.
+`wxService` is distributed under `MIT License — Copyright (c) 2020–2026 Claudio Fabiano Rossato`.
 
-See  [`LICENSE`](LICENSE).
+See [`LICENSE`](LICENSE).
 
 The modified SrvLib components in `SrvLib/` remain under the original MIT License.
 
